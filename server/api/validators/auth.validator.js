@@ -1,0 +1,14 @@
+import { body } from "express-validator";
+
+export const registerValidator = [
+  body("name").trim().notEmpty().withMessage("Name is required"),
+  body("email").isEmail().withMessage("Invalid email"),
+  body("password").trim().isLength({ min: 8 }).withMessage("Password must be at least 8 characters"),
+
+];
+
+export const loginValidator = [
+  body("email").isEmail().withMessage("Invalid email"),
+  body("password").trim().notEmpty().withMessage("Password is required"),
+
+];
